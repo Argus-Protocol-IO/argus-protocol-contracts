@@ -1,0 +1,40 @@
+# Argus Protocol Phase 1 contracts (unaudited). The deploy script must never be broadcast
+# without the lead's review; see README in argus.md §4 and the deployment notes in script/Deploy.s.sol.
+[profile.default]
+src = "src"
+out = "out"
+libs = ["lib"]
+test = "test"
+script = "script"
+solc_version = "0.8.26"
+evm_version = "cancun"
+optimizer = true
+optimizer_runs = 800
+via_ir = true
+bytecode_hash = "ipfs" # full explorer verification needs the metadata hash in the bytecode
+remappings = [
+  "forge-std/=lib/forge-std/src/",
+  "@uniswap/v4-core/=lib/v4-core/",
+  "v4-core/=lib/v4-core/src/",
+  "@openzeppelin/contracts/=lib/openzeppelin-contracts/contracts/",
+  "@openzeppelin/=lib/openzeppelin-contracts/",
+  "solmate/=lib/solmate/",
+]
+fs_permissions = [{ access = "read-write", path = "./deployments" }, { access = "read", path = "./out" }]
+# Uniswap v4-core (used by local unit tests) needs its own optimizer settings to avoid stack-too-deep.
+additional_compiler_profiles = [{ name = "v4", via_ir = true, optimizer_runs = 44444444 }]
+compilation_restrictions = [{ paths = "lib/v4-core/src/libraries/Pool.sol", optimizer_runs = 44444444 }]
+gas_reports = ["ArgusRouter", "EyesStaking", "ArgusTreasury"]
+
+[profile.default.fuzz]
+runs = 1024
+
+[profile.default.invariant]
+runs = 64
+depth = 64
+
+[rpc_endpoints]
+elysium = "${ELYSIUM_RPC}"
+
+[lint]
+lint_on_build = false

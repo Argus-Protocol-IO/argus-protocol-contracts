@@ -1,0 +1,16 @@
+# secrets
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.p12
+*.pfx
+credentials*.json
+__pycache__/
+*.pyc
+# build output
+out/
+cache/
+broadcast/
+# keep deployments/ (addresses are public)
